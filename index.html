@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Encontre informações sobre serviços públicos municipais do Rio de Janeiro.">
+  <meta name="theme-color" content="#f7f3e8">
+  <title>Meu Serviço Público | Encontre serviços municipais</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#" aria-label="Meu Serviço Público - página inicial">
+        <span class="brand-icon" aria-hidden="true">✳</span>
+        <span>Meu Serviço <strong>Público</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#buscar">Buscar serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro">
+        <span aria-hidden="true">◐</span><span class="theme-label">Modo escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">INFORMAÇÃO PÚBLICA AO SEU ALCANCE</p>
+        <h1>Encontre o serviço público que você precisa.</h1>
+        <p class="hero-text">Pesquise serviços municipais do Rio de Janeiro e encontre informações sobre onde buscar atendimento.</p>
+        <a class="button button-primary hero-button" href="#buscar">Encontrar um serviço <span aria-hidden="true">→</span></a>
+        <p class="location-note"><span aria-hidden="true">⌖</span> Município do Rio de Janeiro</p>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">✳</div>
+    </section>
+
+    <section class="search-section container" id="buscar" aria-labelledby="search-title">
+      <div class="section-heading">
+        <p class="eyebrow">PESQUISA</p>
+        <h2 id="search-title">O que você está procurando?</h2>
+        <p>Digite o nome de um serviço ou escolha uma categoria.</p>
+      </div>
+
+      <div class="search-panel">
+        <label for="searchInput">Nome do serviço</label>
+        <div class="search-control">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Ex.: atendimento, matrícula, coleta..." autocomplete="off">
+          <button id="clearSearch" class="clear-button" type="button" aria-label="Limpar pesquisa">Limpar</button>
+        </div>
+
+        <div class="filters">
+          <div class="filter-field">
+            <label for="categoryFilter">Categoria</label>
+            <select id="categoryFilter">
+              <option value="">Todas as categorias</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Educação">Educação</option>
+              <option value="Assistência social">Assistência social</option>
+              <option value="Meio ambiente">Meio ambiente</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="neighborhoodFilter">Bairro</label>
+            <select id="neighborhoodFilter">
+              <option value="">Todos os bairros</option>
+              <option value="Centro">Centro</option>
+              <option value="Tijuca">Tijuca</option>
+              <option value="Campo Grande">Campo Grande</option>
+              <option value="Copacabana">Copacabana</option>
+            </select>
+          </div>
+          <button id="resetFilters" class="button button-secondary reset-button" type="button">Limpar filtros</button>
+        </div>
+      </div>
+
+      <div class="results-header">
+        <h2>Serviços encontrados</h2>
+        <p id="resultCount" aria-live="polite">Carregando serviços...</p>
+      </div>
+      <div id="servicesList" class="services-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <span aria-hidden="true">⌕</span>
+        <h3>Nenhum serviço encontrado</h3>
+        <p>Tente mudar o nome pesquisado ou remover algum filtro.</p>
+        <button class="button button-secondary" id="emptyReset" type="button">Ver todos os serviços</button>
+      </div>
+      <p class="data-notice"><strong>Atenção:</strong> os registros exibidos nesta versão são exemplos fictícios para demonstração. Consulte sempre os canais oficiais antes de se deslocar ou solicitar atendimento.</p>
+    </section>
+
+    <section class="how-section" id="como-funciona">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">É SIMPLES</p>
+          <h2>Como funciona?</h2>
+          <p>Três passos para encontrar uma informação.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">1</span>
+            <h3>Pesquise</h3>
+            <p>Digite o serviço que deseja encontrar.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">2</span>
+            <h3>Escolha</h3>
+            <p>Use os filtros para localizar opções por categoria ou bairro.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">3</span>
+            <h3>Confira</h3>
+            <p>Veja os dados disponíveis e consulte a fonte oficial.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand footer-brand" href="#"><span class="brand-icon" aria-hidden="true">✳</span><span>Meu Serviço <strong>Público</strong></span></a>
+      <p>Projeto acadêmico e de extensão. Informação acessível para todos.</p>
+      <p class="footer-small">As informações devem ser confirmadas nos canais oficiais dos órgãos responsáveis.</p>
+    </div>
+  </footer>
+</body>
+</html>
