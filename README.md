@@ -1,61 +1,84 @@
 # Meu Serviço Público
 
-Plataforma web experimental para facilitar a consulta de informações sobre serviços públicos municipais do Rio de Janeiro.
+Projeto acadêmico de consulta a serviços públicos municipais, com início no município do Rio de Janeiro (RJ).
 
 ## Objetivo
 
-Organizar informações sobre serviços e unidades públicas em uma interface simples, acessível e adaptável a computadores, tablets e celulares.
+Permitir que a população pesquise serviços públicos por nome e categoria, filtre unidades por bairro e consulte endereço, contatos e links para fontes oficiais.
 
-## Escopo inicial
+## Escopo funcional inicial
 
-- Pesquisa por nome do serviço
-- Filtro por categoria
-- Filtro por bairro
-- Exibição de endereço e contato
-- Link para fonte oficial
-- Alternância entre tema claro e escuro
+- Pesquisa por nome do serviço.
+- Filtro por categoria.
+- Filtro por bairro.
+- Exibição de unidades que oferecem cada serviço.
+- Endereço e contatos das unidades.
+- Links para fontes oficiais.
+- Estrutura preparada para incluir outros municípios no futuro.
+
+## Modelo de dados
+
+O modelo separa:
+- **Serviço:** o que a população procura.
+- **Unidade:** local físico que presta o serviço.
+- **Categoria:** classificação do serviço.
+- **Bairro e município:** localização da unidade.
+- **Contato:** telefone, e-mail, WhatsApp ou site da unidade.
+- **Fonte oficial:** página/documento oficial que comprova ou complementa os dados.
+
+Um serviço pode ser oferecido por várias unidades e uma unidade pode oferecer vários serviços. Essa relação é representada pela tabela `servico_unidade`.
 
 ## Tecnologias
 
-- HTML5
-- CSS3
-- JavaScript
+- PostgreSQL
+- HTML, CSS e JavaScript (interface inicial)
+- Futuramente: Python + FastAPI para disponibilizar os dados à interface.
 
-A primeira versão utiliza dados fictícios para demonstrar a interface. A integração com Python, FastAPI e PostgreSQL será implementada em uma etapa posterior. Não utilize os endereços ou contatos demonstrativos como informações reais.
+## Como implementar o banco
 
-## Como executar
+### 1. Criar o banco
 
-1. Baixe ou clone este repositório.
-2. Abra a pasta no Visual Studio Code.
-3. Abra o arquivo `index.html` no navegador. Também é possível utilizar a extensão Live Server do VS Code.
-4. Pesquise serviços e teste os filtros.
+Abra o pgAdmin, conecte-se ao servidor PostgreSQL, abra o Query Tool e execute o conteúdo de `database/01_criar_banco.sql`.
 
-## Estrutura
+> Se o banco já existir, pule este passo. O comando `CREATE DATABASE` deve ser executado fora de um bloco de transação.
+
+### 2. Conectar ao banco
+
+No pgAdmin, selecione o banco `meu_servico_publico` e abra um novo Query Tool.
+
+### 3. Criar as tabelas e os dados iniciais
+
+Execute o conteúdo de `database/02_estrutura_e_dados_iniciais.sql`.
+
+O script cria tabelas, chaves, restrições, índices e alguns registros iniciais de categorias. Não inclui endereços ou contatos fictícios de unidades públicas.
+
+### 4. Conferir a instalação
+
+Execute as consultas de `database/03_testes.sql`. Elas devem listar as tabelas, categorias e município inicial.
+
+## Estrutura do repositório
 
 ```text
 meu-servico-publico/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-├── README.md
-└── .gitignore
+├── database/
+│   ├── 01_criar_banco.sql
+│   ├── 02_estrutura_e_dados_iniciais.sql
+│   └── 03_testes.sql
+├── docs/
+│   ├── modelo-conceitual.md
+│   └── modelo-logico.md
+└── README.md
 ```
+
+## Importante sobre os dados
+
+O banco começa com o município do Rio de Janeiro e categorias gerais. Os serviços, unidades, endereços, telefones e fontes devem ser cadastrados somente após conferência em canais oficiais. Não use dados demonstrativos como orientação real à população.
 
 ## Próximas etapas
 
-1. Modelagem conceitual e lógica do banco de dados.
-2. Criação do banco PostgreSQL.
-3. Cadastro de informações verificadas em fontes oficiais.
-4. Desenvolvimento da API com FastAPI.
-5. Integração da interface com a API.
-6. Testes, documentação e publicação.
-
-## Aviso
-
-Projeto acadêmico e de extensão. As informações reais deverão ser verificadas nos canais oficiais dos órgãos responsáveis antes de qualquer utilização.
-
-## Licença
-
-A definir.
+1. Validar o modelo com os requisitos da atividade extensionista.
+2. Instalar e executar o PostgreSQL.
+3. Pesquisar e cadastrar dados reais com fonte e data de verificação.
+4. Criar a API com FastAPI.
+5. Conectar a interface web à API.
+6. Publicar a aplicação e documentar limitações e atualização dos dados.
